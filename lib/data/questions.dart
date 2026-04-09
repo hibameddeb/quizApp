@@ -3,48 +3,48 @@ import 'package:qui_app/models/question.dart';
 
 const List<Question> sampleQuestions = [
   Question(
-    text: 'When you have a free weekend, you prefer to:',
+    text: 'How do you usually make decisions?',
     answers: [
-      Answer(text: 'Stay home & relax', score: 1),
-      Answer(text: 'Go out with friends', score: 3),
-      Answer(text: 'Explore a new place', score: 5),
-      Answer(text: 'Catch up on personal projects', score: 4),
+      Answer(text: 'I rely on logic and analysis', score: 1),
+      Answer(text: 'I follow my gut feeling', score: 3),
+      Answer(text: 'I ask friends for advice', score: 2),
+      Answer(text: 'I go with what feels most exciting', score: 4),
     ],
   ),
   Question(
-    text: 'How do you handle a problem at work?',
+    text: 'In a group project, what role do you naturally take?',
     answers: [
-      Answer(text: 'Take time to analyze', score: 4),
-      Answer(text: 'Ask others for help', score: 3),
-      Answer(text: 'Try something risky', score: 5),
-      Answer(text: 'Delay until necessary', score: 1),
+      Answer(text: 'Leader and organizer', score: 4),
+      Answer(text: 'Creative idea generator', score: 3),
+      Answer(text: 'Support and helper', score: 2),
+      Answer(text: 'Independent contributor', score: 1),
     ],
   ),
   Question(
-    text: 'Pick a snack:',
+    text: 'When faced with stress, how do you cope?',
     answers: [
-      Answer(text: 'Fruit', score: 2),
-      Answer(text: 'Chocolate', score: 4),
-      Answer(text: 'Chips', score: 3),
-      Answer(text: 'Ice cream', score: 5),
+      Answer(text: 'Exercise or physical activity', score: 3),
+      Answer(text: 'Meditate or relax quietly', score: 1),
+      Answer(text: 'Talk to friends/family', score: 2),
+      Answer(text: 'Dive into work or projects', score: 4),
     ],
   ),
   Question(
-    text: 'When learning something new you prefer to:',
+    text: 'Which of these best describes your social style?',
     answers: [
-      Answer(text: 'Read the manual', score: 2),
-      Answer(text: 'Watch videos', score: 3),
-      Answer(text: 'Build something hands-on', score: 5),
-      Answer(text: 'Ask a friend', score: 4),
+      Answer(text: 'Outgoing and talkative', score: 4),
+      Answer(text: 'Friendly but reserved', score: 2),
+      Answer(text: 'Observant and thoughtful', score: 1),
+      Answer(text: 'Adventurous and spontaneous', score: 3),
     ],
   ),
   Question(
-    text: 'Your ideal vacation is:',
+    text: 'How do you approach learning something new?',
     answers: [
-      Answer(text: 'Calm beach', score: 2),
-      Answer(text: 'Busy city', score: 4),
-      Answer(text: 'Backpacking adventure', score: 5),
-      Answer(text: 'Resort with activities', score: 3),
+      Answer(text: 'Step by step following instructions', score: 1),
+      Answer(text: 'Experiment until it works', score: 3),
+      Answer(text: 'Learn by asking someone experienced', score: 2),
+      Answer(text: 'Combine multiple approaches creatively', score: 4),
     ],
   ),
 ];

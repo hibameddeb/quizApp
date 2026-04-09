@@ -1,16 +1,31 @@
 import 'package:flutter/material.dart';
+import 'package:qui_app/main.dart';
 import 'quiz_screen.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class ResultPage extends StatelessWidget {
   final int totalScore;
   final int maxScore;
   const ResultPage({required this.totalScore, required this.maxScore, super.key});
 
-  String _resultMessage(double percent) {
-    if (percent >= 85) return '🌟 Excellent! You scored very high.';
-    if (percent >= 60) return '👏 Great! You scored above average.';
-    if (percent >= 40) return '🙂 Not bad — room to explore more.';
-    return '💡 Thanks for trying — interesting results!';
+  String _personalityType(int score) {
+    if (score <= (maxScore * 0.25).round()) {
+      return ' Thoughtful & cautious\nYou analyze situations carefully and prefer to plan ahead.';
+    } else if (score <= (maxScore * 0.5).round()) {
+      return ' Friendly & social\nYou enjoy connecting with others and thrive in social environments.';
+    } else if (score <= (maxScore * 0.75).round()) {
+      return ' Adventurous & spontaneous\nYou love trying new things and enjoy challenges.';
+    } else {
+      return ' Ambitious & driven\nYou are goal-oriented and push yourself to achieve your dreams.';
+    }
+  }
+
+  Future<void> _logout(BuildContext context) async {
+    await FirebaseAuth.instance.signOut();
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(builder: (_) => const MainPage()),
+      (Route<dynamic> route) => false,
+    );
   }
 
   @override
@@ -19,6 +34,19 @@ class ResultPage extends StatelessWidget {
     final rounded = percent.round();
 
     return Scaffold(
+      appBar: AppBar(
+        title: const Text('Your Personality'),
+        centerTitle: true,
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        actions: [
+          IconButton(
+            onPressed: () => _logout(context),
+            icon: const Icon(Icons.logout),
+            tooltip: 'Logout',
+          ),
+        ],
+      ),
       body: Container(
         width: double.infinity,
         decoration: const BoxDecoration(
@@ -74,9 +102,9 @@ class ResultPage extends StatelessWidget {
                       ),
                       const SizedBox(height: 16),
                       Text(
-                        _resultMessage(percent),
+                        _personalityType(totalScore),
                         textAlign: TextAlign.center,
-                        style: const TextStyle(fontSize: 16),
+                        style: const TextStyle(fontSize: 18),
                       ),
                       const SizedBox(height: 28),
                       ElevatedButton.icon(
@@ -88,7 +116,8 @@ class ResultPage extends StatelessWidget {
                         icon: const Icon(Icons.restart_alt),
                         label: const Text('Restart Quiz'),
                         style: ElevatedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 32),
+                          padding: const EdgeInsets.symmetric(
+                              vertical: 16, horizontal: 32),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14),
                           ),
